@@ -43,13 +43,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/descriptive-calculator"
           gzip -dc obsidian-plugin/snapshots/main.js.gz > "$RUNNER_TEMP/descriptive-calculator/main.js"
           gzip -dc obsidian-plugin/snapshots/styles.css.gz > "$RUNNER_TEMP/descriptive-calculator/styles.css"
+          node obsidian-plugin/patches/apply-right-sidebar.cjs "$RUNNER_TEMP/descriptive-calculator/main.js"
           cp manifest.json "$RUNNER_TEMP/descriptive-calculator/manifest.json"
           cp obsidian-plugin/RELEASE_SHA256SUMS.txt "$RUNNER_TEMP/descriptive-calculator/SHA256SUMS.txt"
           cd "$RUNNER_TEMP/descriptive-calculator"
           sha256sum -c SHA256SUMS.txt
           node --check main.js
+          node "$GITHUB_WORKSPACE/obsidian-plugin/tests/right-sidebar.test.cjs" main.js
           node -e 'const m=require("./manifest.json"); if(m.id!=="descriptive-calculator" || !m.version)process.exit(1)'
-          test "$(wc -c < main.js)" -eq 1616111
+          test "$(wc -c < main.js)" -eq 1616383
           test "$(wc -c < styles.css)" -eq 395490
           ! grep -q 'url(fonts/' styles.css
       - name: Publish immutable beta release assets
@@ -62,7 +64,7 @@ jobs:
           make_latest: false
           body: |
             BRAT-compatible snapshot of the existing WebVault descriptive calculator.
-            The plugin ID, calculator behavior, mobile support and settings are preserved.
+            The calculator is unchanged; all platforms now open it in Obsidian’s right sidebar.
             Install with BRAT repository: OzoneAsai/strMath.
           files: |
             ${{ runner.temp }}/descriptive-calculator/main.js

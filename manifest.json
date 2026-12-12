@@ -1,7 +1,7 @@
 {
   "id": "descriptive-calculator",
   "name": "記述式計算機",
-  "version": "1.1.1-beta.1",
+  "version": "1.1.1-beta.2",
   "minAppVersion": "1.4.0",
   "description": "数式・単位・LaTeX入力と計算履歴を扱う小型ペイン。ユーザー提供の元コードからWebUI用にビルド。",
   "author": "Vault owner",

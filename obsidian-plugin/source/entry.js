@@ -1,4 +1,4 @@
-const { Plugin, ItemView, Platform } = require('obsidian');
+const { Plugin, ItemView, Notice } = require('obsidian');
 const React = require('react');
 const { createRoot } = require('react-dom/client');
 const Calculator = require('./Original.jsx').default;
@@ -26,14 +26,26 @@ module.exports = class DescriptiveCalculatorPlugin extends Plugin {
     this.addCommand({id:'open-descriptive-calculator', name:'記述式計算機を開く', callback:()=>this.openCalculator()});
   }
   async openCalculator() {
-    const existing=this.app.workspace.getLeavesOfType(VIEW_TYPE);
-    // iPhone has no visible right sidebar: open the calculator as a main tab.
-    const phone = Platform.isPhone || document.body.classList.contains('is-phone');
-    const leaf = existing[0] || (phone
-      ? this.app.workspace.getLeaf('tab')
-      : this.app.workspace.getRightLeaf(false) || this.app.workspace.getLeaf(true));
+    const workspace = this.app.workspace;
+    const existing = workspace.getLeavesOfType(VIEW_TYPE);
+    // Both iPhone and desktop use the right sidebar; do not create a main tab.
+    const sidebarLeaf = existing.find(leaf => leaf.getRoot?.() === workspace.rightSplit);
+    if (sidebarLeaf) {
+      await workspace.revealLeaf(sidebarLeaf);
+      return;
+    }
+    // An empty mobile sidebar can return null for false: create its leaf.
+    const leaf = workspace.getRightLeaf(false) || workspace.getRightLeaf(true);
+    if (!leaf) {
+      new Notice('記述式計算機の右サイドペインを開けませんでした');
+      return;
+    }
     await leaf.setViewState({type:VIEW_TYPE,active:true});
-    this.app.workspace.revealLeaf(leaf);
+    // After successfully opening the sidebar, close old main-tab instances.
+    for (const oldLeaf of existing) {
+      if (oldLeaf !== leaf) oldLeaf.detach();
+    }
+    await workspace.revealLeaf(leaf);
   }
   onunload() {this.app.workspace.detachLeavesOfType(VIEW_TYPE);}
 };

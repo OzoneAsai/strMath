@@ -1,0 +1,10 @@
+@tailwind utilities;
+.descriptive-calc-root { height: 100%; min-height: 0; padding: 0!important; overflow: hidden; box-sizing:border-box; }
+.descriptive-calc-root * { box-sizing: border-box; }
+.descriptive-calc-root .dcalc-scroll { overflow-y:auto; overflow-x:hidden; min-height:0; }
+.descriptive-calc-root .dcalc-btn {cursor:pointer; border:1px solid transparent; font:inherit;}
+.descriptive-calc-root .dcalc-input {min-width:0; flex:1; border:1px solid var(--background-modifier-border); color:var(--text-normal); padding:0.5rem;}
+.descriptive-calc-root .dcalc-badge {font-size:10px;padding:2px 5px;border-radius:4px;background:var(--background-secondary);color:var(--text-muted);}
+.descriptive-calc-root .dcalc-tab {cursor:pointer; padding:5px; border-radius:4px; font-size:12px;}
+.descriptive-calc-root .dcalc-tab.dcalc-active {background:var(--interactive-accent); color:var(--text-on-accent);}
+.descriptive-calc-root button {transition: background .15s,color .15s;}

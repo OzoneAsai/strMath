@@ -1,0 +1,20 @@
+{
+  "name": "descriptive-calculator-obsidian-webui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "User-provided descriptive calculator UI wrapped for Obsidian's browser environment",
+  "type": "commonjs",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --format=cjs --platform=browser --external:obsidian --outfile=dist/main.js --loader:.jsx=jsx --alias:@/components/ui/button=./ui.jsx --alias:@/components/ui/input=./ui.jsx --alias:@/components/ui/scroll-area=./ui.jsx --alias:@/components/ui/tabs=./ui.jsx --alias:@/components/ui/badge=./ui.jsx && tailwindcss -i input.css -o dist/styles.css --minify -c tailwind.config.cjs && node build-katex-css.cjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "lucide-react": "^0.468.0",
+    "katex": "^0.16.11"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^3.4.0"
+  }
+}
